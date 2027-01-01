@@ -2,7 +2,7 @@
 
 ## Live shop and fulfilment
 
-- [ ] Verify the destination and address on the first live order. Australia/AUD was selected during checkout, but the fulfilment draft showed a Cambridge, UK address. Confirm what was entered, saved and submitted before changing code.
+- [ ] Verify the destination and address on the first live order. Australia/AUD was selected during checkout, but the fulfilment draft showed a UK address. Confirm what was entered, saved and submitted before changing code.
 - [ ] Confirm the live order's fulfilment and delivery status.
 - [ ] Implement and test privacy-first deletion of customer names, email addresses and delivery addresses after delivery and the necessary support/returns period. Retain only the minimum records needed for accounting, tax, disputes and legal obligations.
 
