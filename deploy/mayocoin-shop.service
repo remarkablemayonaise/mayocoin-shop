@@ -1,0 +1,17 @@
+[Unit]
+Description=MayoCoin Shop Backend
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/mayocoin-shop
+ExecStart=/home/ubuntu/.nvm/versions/node/v22.24.0/bin/node --experimental-sqlite /opt/mayocoin-shop/server.js
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=/etc/mayocoin-shop/shop.env
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
