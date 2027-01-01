@@ -1,25 +1,34 @@
 # MayoCoin Shop
 
-Live shop: https://shop.mayocoin.eu.org
+Buy MayoCoin merchandise and pay with MayoCoin, XLM or USDC on Stellar.
 
-See NIGGLES.md for outstanding work.
+**Live shop:** https://shop.mayocoin.eu.org
 
-## Project status
+> The shop is live. Treat changes to payments, orders, fulfilment and databases as production-sensitive.
 
-The `mainnet-promotion` branch is the mainnet-oriented development line. The shop is live. Changes to payments, orders, fulfilment and databases must be treated as production-sensitive.
+## Repository layout
 
-This repository is not necessarily identical to the currently deployed version. Check the live deployment before making changes.
+| Path | Contents |
+| --- | --- |
+| `shop/` | Production backend: API, payments, recovery and fulfilment |
+| `shop-web/` | Production frontend |
+| `deploy/` | Deployment guide, systemd unit, Caddy and environment examples |
+| Root files | Earlier development code, demos and test scripts |
 
-## Main components
+## Deployment
 
-- `server.js` — shop API and backend order/payment handling.
-- `payment.js` and `payment.html` — browser checkout and payment flow.
-- `payment-recovery.js` — payment recovery decisions.
-- `stellar-results.js` — Stellar transaction result decoding.
-- `walletconnect.js` — WalletConnect integration.
-- `wallet-test-server.js` — local wallet test server.
-- `verifier-tests.js` — mainnet verifier test harness.
-- `wrong-memo-test.js` — incorrect-memo verification test.
-- `wallet-polyfills.js` — browser wallet dependency polyfills.
+See [deploy/README.md](deploy/README.md) for requirements, server layout and recovery steps.
 
-Generated browser bundles are currently tracked. Do not remove them without checking deployment dependencies.
+The repository may differ from what is deployed, so check the live server before changing anything.
+
+## Secrets and data
+
+Never commit Stellar secret keys, Printful tokens, SMTP passwords, environment files, databases or customer data.
+
+## Tests
+
+The standalone `*-tests.js` scripts are not yet wired into `npm test`. Check that they cannot reach the live database or mainnet credentials before running them.
+
+## Outstanding work
+
+See [NIGGLES.md](NIGGLES.md).
