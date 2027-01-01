@@ -1,0 +1,14 @@
+# Add this site block to the server's Caddy configuration.
+# The /wallet-test/ route is intentionally separate; it belongs to
+# the wallet-test deployment rather than the MayoCoin Shop itself.
+
+shop.mayocoin.eu.org {
+        handle /api/* {
+                reverse_proxy 127.0.0.1:3200
+        }
+
+        handle {
+                root * /var/www/mayocoin-shop
+                file_server
+        }
+}

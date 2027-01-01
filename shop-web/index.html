@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MayoCoin Shop – Spread it!</title>
+<link rel="icon" type="image/png" href="/images/mayocoin.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f2;color:#292719;font-family:Arial,sans-serif}
+header{background:#252719;color:white;padding:22px 20px;text-align:center}
+.brand{display:inline-flex;align-items:center;justify-content:center;gap:16px;color:white;text-decoration:none}
+.brand img{width:76px;height:76px;object-fit:contain;border-radius:10px}
+.brand h1{margin:0;font-size:2rem}
+.brand p{margin:7px 0 0;color:#e6d98a}
+.welcome{max-width:950px;margin:25px auto 0;padding:22px 25px;background:#fff;border-radius:12px;text-align:center;box-shadow:0 3px 18px #0000000c}
+.welcome h2{margin:0 0 10px}
+.welcome p{line-height:1.55;margin:8px 0}
+.welcome a,.site-link{color:#665d25;font-weight:bold}
+footer a{color:#665d25;font-weight:bold}
+@media(max-width:480px){.brand img{width:58px;height:58px}.brand h1{font-size:1.55rem}.welcome{margin:18px 12px 0;padding:18px}}
+header h1{margin:0;font-size:2rem}
+header p{margin:8px 0 0;color:#e6d98a}
+main{max-width:950px;margin:35px auto;padding:0 20px}
+.product{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:25px;background:white;padding:25px;border-radius:12px;box-shadow:0 3px 18px #0000000c}
+.product img{width:100%;border-radius:8px}
+h2{margin-top:5px}
+select,input,button{font:inherit;padding:12px;border:1px solid #ccc;border-radius:6px}
+select,input{width:100%;margin:8px 0 18px}
+button{cursor:pointer;background:#d9c44c;color:#292719;border:0;font-weight:bold}
+button:hover{background:#c9b33b}
+button:disabled{opacity:.5;cursor:not-allowed}
+.basket{margin-top:30px;background:white;padding:25px;border-radius:12px}
+#status,#estimate-status{color:#666}
+.address{max-width:500px;margin-top:25px}
+.costs{max-width:500px;background:#faf8f2;padding:15px;border-radius:8px;margin:15px 0}
+.costs p{display:flex;justify-content:space-between;gap:15px;margin:8px 0}
+.costs .total{font-weight:bold;border-top:1px solid #ccc;padding-top:12px;font-size:1.1rem}
+.payment-option{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;background:white;border:1px solid #ddd;border-radius:7px;cursor:pointer}
+.payment-option input{display:none}
+.payment-option{cursor:default}
+.payment-option strong{margin-left:auto;text-align:right}
+.note{font-size:.9rem;color:#666;line-height:1.45}
+footer{text-align:center;padding:12px 35px 35px;color:#777;line-height:2}
+@media(max-width:650px){.product{grid-template-columns:1fr}}
+.size-label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+.size-modal{position:fixed;inset:0;z-index:1000;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px}
+.size-modal[hidden]{display:none}
+.size-modal-content{position:relative;background:#fff;color:#292719;width:min(100%,620px);max-height:90vh;overflow-y:auto;padding:25px;border-radius:12px;box-shadow:0 8px 35px #0004}
+.size-modal-content h2{margin:0 35px 8px 0}
+.size-modal-content>p{line-height:1.5}
+.size-modal-close{position:absolute;right:14px;top:12px;display:flex;align-items:center;justify-content:center;border:0!important;background:#f0eee5!important;color:#292719!important;border-radius:50%;width:32px;height:32px;padding:0!important;margin:0!important;font-family:Arial,sans-serif;font-size:27px;line-height:1;cursor:pointer;box-shadow:none!important}
+.size-measurements{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.size-measurements>div{background:#faf8f2;padding:13px;border-radius:8px;line-height:1.45;font-size:.92rem}
+.size-table-wrap{overflow-x:auto}
+.size-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.size-table th,.size-table td{padding:10px 8px;border-bottom:1px solid #e5e2d8;text-align:left;white-space:nowrap}
+.size-table thead{background:#f3f0e4}
+.size-table tbody th{font-weight:bold}
+body.modal-open{overflow:hidden}
+@media(max-width:480px){.size-modal-content{padding:19px 14px}.size-measurements{grid-template-columns:1fr}.size-table{font-size:.82rem}.size-table th,.size-table td{padding:9px 5px}}
+
+.size-diagram{background:#faf8f2;border-radius:9px;padding:12px;margin:16px 0}
+.size-diagram svg{display:block;width:100%;height:auto;max-height:220px}
+.size-diagram-labels{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:.9rem}
+.size-diagram-labels strong{display:inline-flex;align-items:center;justify-content:center;background:#e6dfbd;border-radius:50%;width:22px;height:22px;margin-right:5px}
+@media(max-width:480px){.size-modal{align-items:flex-start;padding:10px}.size-modal-content{margin:auto 0;max-height:calc(100dvh - 20px)}.size-diagram{padding:8px}.size-diagram svg{max-height:180px}}
+
+.size-label button{background:none!important;border:0!important;padding:0!important;margin:0!important;font:inherit;font-size:.9rem;color:#665d25;text-decoration:underline;cursor:pointer;box-shadow:none!important}
+.size-label button:focus-visible,.size-modal-close:focus-visible{outline:2px solid #88772c;outline-offset:3px}
+
+.size-unit-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0;padding:12px;background:#faf8f2;border-radius:8px;font-size:.9rem}
+.size-unit{background:#fff!important;color:#665d25!important;border:1px solid #d8d0ae!important;padding:7px 12px!important;margin:0!important;box-shadow:none!important}
+.size-unit.active{background:#665d25!important;color:#fff!important;border-color:#665d25!important}
+.size-guide-section{margin:24px 0;padding-top:14px;border-top:1px solid #e5e2d8}
+.size-guide-section h3{margin:0 0 12px;font-size:1.15rem}
+.size-guide-image{display:block;width:100%;height:auto;max-width:280px;margin:8px auto 12px;border-radius:8px}
+.size-guide-section .size-measurements{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.size-guide-section>p{font-size:.92rem;line-height:1.5}
+.size-table{min-width:390px}
+.size-table th:first-child{position:sticky;left:0;background:#f3f0e4}
+
+
+/* T-shirt colour mockup gallery */
+.colour-gallery{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+  padding:4px 2px 10px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+}
+.colour-gallery button{
+  flex:0 0 82px;
+  padding:4px;
+  border:2px solid transparent;
+  border-radius:8px;
+  background:#f5f5f5;
+  color:#222;
+  cursor:pointer;
+  font:inherit;
+  font-size:.75rem;
+  text-align:center;
+}
+.colour-gallery button.selected{
+  border-color:#687b32;
+  background:#f3f0e4;
+}
+.colour-gallery button:focus-visible{
+  outline:3px solid #687b32;
+  outline-offset:2px;
+}
+.colour-gallery button img{
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:4px;
+}
+.colour-gallery button span{
+  display:block;
+  margin-top:5px;
+  line-height:1.2;
+}
+
+
+/* Keep the main product mockup a sensible size */
+#product-image{
+  display:block;
+  width:100%;
+  max-width:420px;
+  max-height:420px;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto;
+}
+
+
+@media(max-width:650px){
+  #product-image{
+    max-width:220px;
+    max-height:220px;
+  }
+  .colour-gallery button{
+    flex-basis:64px;
+  }
+}
+
+
+/* Colour thumbnails: horizontal row using the available width */
+.product-visual{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.product-visual #product-image{
+  width:100%;
+  max-width:420px;
+  max-height:420px;
+}
+.product-visual .colour-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(64px,1fr));
+  gap:8px;
+  width:100%;
+  margin-top:12px;
+  padding:4px 2px 10px;
+  overflow:visible;
+}
+.product-visual .colour-gallery button{
+  width:100%;
+  min-width:0;
+  flex:none;
+}
+
+@media(max-width:650px){
+  .product-visual #product-image{
+    max-width:220px;
+    max-height:220px;
+  }
+  .product-visual .colour-gallery{
+    display:flex;
+    overflow-x:auto;
+  }
+  .product-visual .colour-gallery button{
+    flex:0 0 64px;
+    width:64px;
+  }
+}
+
+
+/* Full-width horizontal colour gallery below both product columns */
+.product > .colour-gallery {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  padding: 12px 2px 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+.product > .colour-gallery button {
+  flex: 0 0 72px;
+  width: 72px;
+}
+@media(max-width:650px) {
+  .product > .colour-gallery button {
+    flex-basis: 64px;
+    width: 64px;
+  }
+}
+
+</style>
+<link rel="stylesheet" href="/shop.css">
+</head>
+<body>
+<header>
+<div class="brand">
+<img src="/images/mayocoin.png" alt="MayoCoin logo">
+<div>
+<h1>MayoCoin Shop</h1>
+<p>Spread it!</p>
+</div>
+</div>
+</header>
+<section class="welcome">
+<h2>Welcome to the MayoCoin Shop!</h2>
+<p><strong>The only place where you can buy real things with MayoCoin!</strong></p>
+<p>Show your love for MayoCoin with our merchandise. Choose your favourite design and get it delivered straight to your door.</p>
+<p>Pay with <strong>MayoCoin, XLM or USDC</strong>.</p>
+
+</section>
+<main>
+<section class="product">
+<div class="product-visual">
+<img id="product-image" alt="MayoCoin T-shirt">
+
+</div>
+<div>
+<h2 id="product-name">Loading product…</h2>
+<p>The official MayoCoin classic T-shirt.</p>
+<label for="colour">Choose your colour</label>
+<select id="colour" disabled></select>
+<div class="size-label">
+<label for="size">Choose your size</label>
+<button type="button" id="size-guide-open" aria-haspopup="dialog">Size guide</button>
+</div>
+<select id="size" disabled></select>
+
+<div id="size-modal" class="size-modal" hidden>
+  <div class="size-modal-content" role="dialog" aria-modal="true" aria-labelledby="size-modal-title">
+    <button type="button" id="size-modal-close" class="size-modal-close" aria-label="Close size guide">&times;</button>
+    <h2 id="size-modal-title">T-shirt size guide</h2>
+    <p>Use these guides to choose the best fit. Product measurements are measurements of the garment; body measurements are measurements of you.</p>
+
+    <div class="size-unit-control">
+      <span>Show measurements in:</span>
+      <button type="button" class="size-unit active" data-unit="cm" aria-pressed="true">Centimetres (cm)</button>
+      <button type="button" class="size-unit" data-unit="in" aria-pressed="false">Inches (in)</button>
+    </div>
+
+    <section class="size-guide-section">
+      <h3>1. Product measurements</h3>
+      <img class="size-guide-image" src="/images/size-guide/product-measurements.jpg" alt="Printful diagram showing how to measure T-shirt length (A), width (B) and sleeve length (C)">
+      <div class="size-measurements">
+        <div><strong>A — Length</strong><br>Measure from the highest point of the shoulder, beside the collar, straight down to the bottom hem.</div>
+        <div><strong>B — Width</strong><br>Measure straight across the T-shirt from the seam beneath one sleeve to the seam beneath the other.</div>
+        <div><strong>C — Sleeve length</strong><br>Measure from the centre back of the collar, along the top sleeve seam, over the shoulder to the sleeve hem.</div>
+      </div>
+      <p>These are garment measurements, not body measurements. Width is measured with the T-shirt laid flat, so it is approximately half the garment's chest circumference.</p>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead><tr><th>Size</th><th>Length</th><th>Width</th><th>Sleeve</th></tr></thead>
+          <tbody>
+            <tr><th>S</th><td data-cm="71" data-in="28">71</td><td data-cm="45.7" data-in="18">45.7</td><td data-cm="39.7" data-in="15.6">39.7</td></tr>
+            <tr><th>M</th><td data-cm="73.7" data-in="29">73.7</td><td data-cm="50.8" data-in="20">50.8</td><td data-cm="43.2" data-in="17">43.2</td></tr>
+            <tr><th>L</th><td data-cm="76.2" data-in="30">76.2</td><td data-cm="56" data-in="22">56</td><td data-cm="47" data-in="18.5">47</td></tr>
+            <tr><th>XL</th><td data-cm="78.7" data-in="31">78.7</td><td data-cm="61" data-in="24">61</td><td data-cm="50.8" data-in="20">50.8</td></tr>
+            <tr><th>2XL</th><td data-cm="81.3" data-in="32">81.3</td><td data-cm="66" data-in="26">66</td><td data-cm="54.6" data-in="21.5">54.6</td></tr>
+            <tr><th>3XL</th><td data-cm="83.8" data-in="33">83.8</td><td data-cm="71" data-in="28">71</td><td data-cm="58" data-in="22.8">58</td></tr>
+            <tr><th>4XL</th><td data-cm="86.4" data-in="34">86.4</td><td data-cm="76.2" data-in="30">76.2</td><td data-cm="61.5" data-in="24.2">61.5</td></tr>
+            <tr><th>5XL</th><td data-cm="89" data-in="35">89</td><td data-cm="81.3" data-in="32">81.3</td><td data-cm="64.3" data-in="25.3">64.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    
+</section>
+
+    <section class="size-guide-section">
+      <h3>2. Measure yourself</h3>
+      <img class="size-guide-image" src="/images/size-guide/measure-yourself.jpg" alt="Printful diagram showing how to measure body length (A), chest circumference (B) and sleeve length (C)">
+      <div class="size-measurements">
+        <div><strong>A — Length</strong><br>Measure from the highest point of the shoulder, beside the collar, straight down to the bottom hem.</div>
+        <div><strong>B — Chest</strong><br>Measure around the fullest part of your chest, keeping the tape measure horizontal.</div>
+        <div><strong>C — Sleeve length</strong><br>Measure from the centre back of the collar, along the top sleeve seam, over the shoulder to the sleeve hem.</div>
+      </div>
+      <p>This table gives the recommended body chest circumference for each size. Unlike the product width above, this is measured all the way around your body.</p>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead><tr><th>Size</th><th>Body chest circumference</th></tr></thead>
+          <tbody>
+            <tr><th>S</th><td data-cm="86.4–94" data-in="34–37">86.4–94</td></tr>
+            <tr><th>M</th><td data-cm="96.5–104" data-in="38–41">96.5–104</td></tr>
+            <tr><th>L</th><td data-cm="106.7–114.3" data-in="42–45">106.7–114.3</td></tr>
+            <tr><th>XL</th><td data-cm="116.8–124.5" data-in="46–49">116.8–124.5</td></tr>
+            <tr><th>2XL</th><td data-cm="127–134.6" data-in="50–53">127–134.6</td></tr>
+            <tr><th>3XL</th><td data-cm="137.2–144.8" data-in="54–57">137.2–144.8</td></tr>
+            <tr><th>4XL</th><td data-cm="147.3–155" data-in="58–61">147.3–155</td></tr>
+            <tr><th>5XL</th><td data-cm="157.5–165" data-in="62–65">157.5–165</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="note">Printful's supplier measurements are approximate and may vary by up to 2 inches (5 cm). For the best fit, measure a similar T-shirt you already own and compare its measurements with the product table.</p>
+  </div>
+</div>
+<label for="quantity">Quantity</label>
+<input id="quantity" type="number" min="1" max="10" value="1">
+<button id="add" disabled>Add to basket</button>
+<p id="status">Connecting to product catalogue…</p>
+</div>
+<div id="colour-gallery" class="colour-gallery" aria-label="Choose a T-shirt colour"></div>
+</section>
+
+<section class="basket">
+<h2>Your basket</h2>
+<div id="basket-items">Your basket is empty.</div>
+
+<div class="address">
+<h3>Delivery address</h3>
+
+<label for="country">Country</label>
+<select id="country">
+<option value="AU">Australia – AUD</option>
+<option value="CA">Canada – CAD</option>
+<option value="FR">France – EUR</option>
+<option value="DE">Germany – EUR</option>
+<option value="GB">United Kingdom – GBP</option>
+<option selected value="US">United States – USD</option>
+<hr>
+<option value="AF">Afghanistan – USD</option>
+<option value="AX">Åland Islands – USD</option>
+<option value="AL">Albania – USD</option>
+<option value="DZ">Algeria – USD</option>
+<option value="AD">Andorra – USD</option>
+<option value="AO">Angola – USD</option>
+<option value="AI">Anguilla – USD</option>
+<option value="AQ">Antarctica – USD</option>
+<option value="AG">Antigua &amp; Barbuda – USD</option>
+<option value="AR">Argentina – USD</option>
+<option value="AM">Armenia – USD</option>
+<option value="AW">Aruba – USD</option>
+<option value="AT">Austria – EUR</option>
+<option value="AZ">Azerbaijan – USD</option>
+<option value="BS">Bahamas – USD</option>
+<option value="BH">Bahrain – USD</option>
+<option value="BD">Bangladesh – USD</option>
+<option value="BB">Barbados – USD</option>
+<option value="BY">Belarus – USD</option>
+<option value="BE">Belgium – EUR</option>
+<option value="BZ">Belize – USD</option>
+<option value="BJ">Benin – USD</option>
+<option value="BM">Bermuda – USD</option>
+<option value="BT">Bhutan – USD</option>
+<option value="BO">Bolivia – USD</option>
+<option value="BA">Bosnia &amp; Herzegovina – USD</option>
+<option value="BW">Botswana – USD</option>
+<option value="BV">Bouvet Island – USD</option>
+<option value="BR">Brazil – USD</option>
+<option value="IO">British Indian Ocean Territory – USD</option>
+<option value="BN">Brunei – USD</option>
+<option value="BG">Bulgaria – EUR</option>
+<option value="BF">Burkina Faso – USD</option>
+<option value="BI">Burundi – USD</option>
+<option value="KH">Cambodia – USD</option>
+<option value="CM">Cameroon – USD</option>
+<option value="CV">Cape Verde – USD</option>
+<option value="BQ">Caribbean NL – USD</option>
+<option value="KY">Cayman Islands – USD</option>
+<option value="CF">Central African Rep. – USD</option>
+<option value="TD">Chad – USD</option>
+<option value="CL">Chile – USD</option>
+<option value="CN">China – USD</option>
+<option value="CX">Christmas Island – USD</option>
+<option value="CC">Cocos (Keeling) Islands – USD</option>
+<option value="CO">Colombia – USD</option>
+<option value="KM">Comoros – USD</option>
+<option value="CD">Congo (Dem. Rep.) – USD</option>
+<option value="CG">Congo (Rep.) – USD</option>
+<option value="CK">Cook Islands – USD</option>
+<option value="CR">Costa Rica – USD</option>
+<option value="CI">Côte d&#x27;Ivoire – USD</option>
+<option value="HR">Croatia – EUR</option>
+<option value="CU">Cuba – USD</option>
+<option value="CW">Curaçao – USD</option>
+<option value="CY">Cyprus – EUR</option>
+<option value="CZ">Czech Republic – EUR</option>
+<option value="DK">Denmark – EUR</option>
+<option value="DJ">Djibouti – USD</option>
+<option value="DM">Dominica – USD</option>
+<option value="DO">Dominican Republic – USD</option>
+<option value="TL">East Timor – USD</option>
+<option value="EC">Ecuador – USD</option>
+<option value="EG">Egypt – USD</option>
+<option value="SV">El Salvador – USD</option>
+<option value="GQ">Equatorial Guinea – USD</option>
+<option value="ER">Eritrea – USD</option>
+<option value="EE">Estonia – EUR</option>
+<option value="SZ">Eswatini (Swaziland) – USD</option>
+<option value="ET">Ethiopia – USD</option>
+<option value="FK">Falkland Islands – USD</option>
+<option value="FO">Faroe Islands – USD</option>
+<option value="FJ">Fiji – USD</option>
+<option value="FI">Finland – EUR</option>
+<option value="GF">French Guiana – USD</option>
+<option value="PF">French Polynesia – USD</option>
+<option value="TF">French S. Terr. – USD</option>
+<option value="GA">Gabon – USD</option>
+<option value="GM">Gambia – USD</option>
+<option value="GE">Georgia – USD</option>
+<option value="GH">Ghana – USD</option>
+<option value="GI">Gibraltar – USD</option>
+<option value="GR">Greece – EUR</option>
+<option value="GL">Greenland – USD</option>
+<option value="GD">Grenada – USD</option>
+<option value="GP">Guadeloupe – USD</option>
+<option value="GU">Guam – USD</option>
+<option value="GT">Guatemala – USD</option>
+<option value="GG">Guernsey – USD</option>
+<option value="GN">Guinea – USD</option>
+<option value="GW">Guinea-Bissau – USD</option>
+<option value="GY">Guyana – USD</option>
+<option value="HT">Haiti – USD</option>
+<option value="HM">Heard Island &amp; McDonald Islands – USD</option>
+<option value="HN">Honduras – USD</option>
+<option value="HK">Hong Kong – USD</option>
+<option value="HU">Hungary – EUR</option>
+<option value="IS">Iceland – USD</option>
+<option value="IN">India – USD</option>
+<option value="ID">Indonesia – USD</option>
+<option value="IR">Iran – USD</option>
+<option value="IQ">Iraq – USD</option>
+<option value="IE">Ireland – EUR</option>
+<option value="IM">Isle of Man – USD</option>
+<option value="IL">Israel – USD</option>
+<option value="IT">Italy – EUR</option>
+<option value="JM">Jamaica – USD</option>
+<option value="JP">Japan – USD</option>
+<option value="JE">Jersey – USD</option>
+<option value="JO">Jordan – USD</option>
+<option value="KZ">Kazakhstan – USD</option>
+<option value="KE">Kenya – USD</option>
+<option value="KI">Kiribati – USD</option>
+<option value="KP">Korea (North) – USD</option>
+<option value="KR">Korea (South) – USD</option>
+<option value="XK">Kosovo – USD</option>
+<option value="KW">Kuwait – USD</option>
+<option value="KG">Kyrgyzstan – USD</option>
+<option value="LA">Laos – USD</option>
+<option value="LV">Latvia – EUR</option>
+<option value="LB">Lebanon – USD</option>
+<option value="LS">Lesotho – USD</option>
+<option value="LR">Liberia – USD</option>
+<option value="LY">Libya – USD</option>
+<option value="LI">Liechtenstein – USD</option>
+<option value="LT">Lithuania – EUR</option>
+<option value="LU">Luxembourg – EUR</option>
+<option value="MO">Macau – USD</option>
+<option value="MG">Madagascar – USD</option>
+<option value="MW">Malawi – USD</option>
+<option value="MY">Malaysia – USD</option>
+<option value="MV">Maldives – USD</option>
+<option value="ML">Mali – USD</option>
+<option value="MT">Malta – EUR</option>
+<option value="MH">Marshall Islands – USD</option>
+<option value="MQ">Martinique – USD</option>
+<option value="MR">Mauritania – USD</option>
+<option value="MU">Mauritius – USD</option>
+<option value="YT">Mayotte – USD</option>
+<option value="MX">Mexico – USD</option>
+<option value="FM">Micronesia – USD</option>
+<option value="MD">Moldova – USD</option>
+<option value="MC">Monaco – USD</option>
+<option value="MN">Mongolia – USD</option>
+<option value="ME">Montenegro – USD</option>
+<option value="MS">Montserrat – USD</option>
+<option value="MA">Morocco – USD</option>
+<option value="MZ">Mozambique – USD</option>
+<option value="MM">Myanmar (Burma) – USD</option>
+<option value="NA">Namibia – USD</option>
+<option value="NR">Nauru – USD</option>
+<option value="NP">Nepal – USD</option>
+<option value="NL">Netherlands – EUR</option>
+<option value="NC">New Caledonia – USD</option>
+<option value="NZ">New Zealand – USD</option>
+<option value="NI">Nicaragua – USD</option>
+<option value="NE">Niger – USD</option>
+<option value="NG">Nigeria – USD</option>
+<option value="NU">Niue – USD</option>
+<option value="NF">Norfolk Island – USD</option>
+<option value="MK">North Macedonia – USD</option>
+<option value="MP">Northern Mariana Islands – USD</option>
+<option value="NO">Norway – USD</option>
+<option value="OM">Oman – USD</option>
+<option value="PK">Pakistan – USD</option>
+<option value="PW">Palau – USD</option>
+<option value="PS">Palestine – USD</option>
+<option value="PA">Panama – USD</option>
+<option value="PG">Papua New Guinea – USD</option>
+<option value="PY">Paraguay – USD</option>
+<option value="PE">Peru – USD</option>
+<option value="PH">Philippines – USD</option>
+<option value="PN">Pitcairn – USD</option>
+<option value="PL">Poland – EUR</option>
+<option value="PT">Portugal – EUR</option>
+<option value="PR">Puerto Rico – USD</option>
+<option value="QA">Qatar – USD</option>
+<option value="RE">Réunion – USD</option>
+<option value="RO">Romania – EUR</option>
+<option value="RU">Russia – USD</option>
+<option value="RW">Rwanda – USD</option>
+<option value="AS">Samoa (American) – USD</option>
+<option value="WS">Samoa (western) – USD</option>
+<option value="SM">San Marino – USD</option>
+<option value="ST">Sao Tome &amp; Principe – USD</option>
+<option value="SA">Saudi Arabia – USD</option>
+<option value="SN">Senegal – USD</option>
+<option value="RS">Serbia – USD</option>
+<option value="SC">Seychelles – USD</option>
+<option value="SL">Sierra Leone – USD</option>
+<option value="SG">Singapore – USD</option>
+<option value="SK">Slovakia – EUR</option>
+<option value="SI">Slovenia – EUR</option>
+<option value="SB">Solomon Islands – USD</option>
+<option value="SO">Somalia – USD</option>
+<option value="ZA">South Africa – USD</option>
+<option value="GS">South Georgia &amp; the South Sandwich Islands – USD</option>
+<option value="SS">South Sudan – USD</option>
+<option value="ES">Spain – EUR</option>
+<option value="LK">Sri Lanka – USD</option>
+<option value="BL">St Barthelemy – USD</option>
+<option value="SH">St Helena – USD</option>
+<option value="KN">St Kitts &amp; Nevis – USD</option>
+<option value="LC">St Lucia – USD</option>
+<option value="SX">St Maarten (Dutch) – USD</option>
+<option value="MF">St Martin (French) – USD</option>
+<option value="PM">St Pierre &amp; Miquelon – USD</option>
+<option value="VC">St Vincent – USD</option>
+<option value="SD">Sudan – USD</option>
+<option value="SR">Suriname – USD</option>
+<option value="SJ">Svalbard &amp; Jan Mayen – USD</option>
+<option value="SE">Sweden – EUR</option>
+<option value="CH">Switzerland – USD</option>
+<option value="SY">Syria – USD</option>
+<option value="TW">Taiwan – USD</option>
+<option value="TJ">Tajikistan – USD</option>
+<option value="TZ">Tanzania – USD</option>
+<option value="TH">Thailand – USD</option>
+<option value="TG">Togo – USD</option>
+<option value="TK">Tokelau – USD</option>
+<option value="TO">Tonga – USD</option>
+<option value="TT">Trinidad &amp; Tobago – USD</option>
+<option value="TN">Tunisia – USD</option>
+<option value="TR">Turkey – USD</option>
+<option value="TM">Turkmenistan – USD</option>
+<option value="TC">Turks &amp; Caicos Is – USD</option>
+<option value="TV">Tuvalu – USD</option>
+<option value="UG">Uganda – USD</option>
+<option value="UA">Ukraine – USD</option>
+<option value="AE">United Arab Emirates – USD</option>
+<option value="UY">Uruguay – USD</option>
+<option value="UM">US minor outlying islands – USD</option>
+<option value="UZ">Uzbekistan – USD</option>
+<option value="VU">Vanuatu – USD</option>
+<option value="VA">Vatican City – USD</option>
+<option value="VE">Venezuela – USD</option>
+<option value="VN">Vietnam – USD</option>
+<option value="VG">Virgin Islands (UK) – USD</option>
+<option value="VI">Virgin Islands (US) – USD</option>
+<option value="WF">Wallis &amp; Futuna – USD</option>
+<option value="EH">Western Sahara – USD</option>
+<option value="YE">Yemen – USD</option>
+<option value="ZM">Zambia – USD</option>
+<option value="ZW">Zimbabwe – USD</option>
+
+</select>
+
+<label for="address1">Address</label>
+<input id="address1" autocomplete="address-line1" placeholder="House number and street">
+
+<label for="city">Town or city</label>
+<input id="city" autocomplete="address-level2" placeholder="Town or city">
+
+<div id="region-wrap" hidden>
+<label for="region">State / province / region</label>
+<select id="region" autocomplete="address-level1">
+<option value="">Select your state, province or region</option>
+</select>
+<p id="region-note" class="note">Select your region using the code accepted by Printful.</p>
+</div>
+
+<label for="postcode">Postcode / ZIP code</label>
+<input id="postcode" autocomplete="postal-code" placeholder="Postcode or ZIP code">
+
+<button id="estimate" disabled>Calculate delivery estimate</button>
+<p id="estimate-status" aria-live="polite"></p>
+
+<div id="costs" class="costs" hidden>
+<h3>Your order estimate</h3>
+<p><span>Products</span><span id="cost-subtotal"></span></p>
+<p><span>Delivery</span><span id="cost-shipping"></span></p>
+<p><span>VAT</span><span id="cost-vat"></span></p>
+<p><span>Other tax</span><span id="cost-tax"></span></p>
+<p><span>Other fees</span><span id="cost-fees"></span></p>
+<p class="total"><span>Fulfilment estimate</span><span id="cost-total"></span></p>
+<hr>
+<button id="continue-payment" hidden>Continue to payment</button>
+
+<div id="payment-options" hidden>
+<h3>Approximate price in crypto</h3>
+<label class="payment-option"><input type="radio" name="payment-method" value="mayocoin"><span>MayoCoin</span><strong id="quote-mayocoin">Calculating…</strong></label>
+<label class="payment-option"><input type="radio" name="payment-method" value="usdc"><span>USDC</span><strong id="quote-usdc"></strong></label>
+<label class="payment-option"><input type="radio" name="payment-method" value="xlm"><span>XLM</span><strong id="quote-xlm">Calculating…</strong></label>
+<label class="payment-option" style="display:none"><input type="radio" name="payment-method" value="fiat"><span>Fiat</span><strong id="quote-fiat"></strong></label>
+<p class="note" id="payment-note">Crypto amounts are indicative estimates. No payment has been taken and no order has been placed.</p>
+</div>
+</div>
+<p class="note">The price is what our fulfilment partner charges, including shipping and applicable taxes, with no markup. Fulfilment estimates are indicative and may change before payment.</p>
+</div>
+
+<p id="basket-total"></p>
+</section>
+</main>
+<footer>
+<a href="https://mayocoin.cu.ma/"><strong>MayoCoin - Spread it!</strong></a><br>
+<a href="mailto:mayocoin@mayocoin.cu.ma?subject=MayoCoin%20Shop%20enquiry">Contact us</a> · <a href="/legal.html">Legal &amp; privacy</a>
+</footer>
+
+<script>
+let products=[];
+let product;
+let basket=[];
+let estimateNumber=0;
+let estimateSnapshot=null;
+
+const $=id=>document.getElementById(id);
+
+
+const mockupFiles={
+  'Ash':'unisex-classic-tee-ash-front-and-back-6b232269d0c79.jpg',
+  'Black':'unisex-classic-tee-black-front-and-back-6b231c0560fa7.jpg',
+  'Cardinal':'unisex-classic-tee-cardinal-front-and-back-6b231c0561116.jpg',
+  'Dark Chocolate':'unisex-classic-tee-dark-chocolate-front-and-back-6b231c056116a.jpg',
+  'Dark Heather':'unisex-classic-tee-dark-heather-front-and-back-6b231c05611ba.jpg',
+  'Forest Green':'unisex-classic-tee-forest-green-front-and-back-6b231c056120b.jpg',
+  'Ice Grey':'unisex-classic-tee-ice-grey-front-and-back-6b232269d0f4f.jpg',
+  'Light Blue':'unisex-classic-tee-light-blue-front-and-back-6b232269d0dd2.jpg',
+  'Light Pink':'unisex-classic-tee-light-pink-front-and-back-6b232269d0e1a.jpg',
+  'Maroon':'unisex-classic-tee-maroon-front-and-back-6b231c056124b.jpg',
+  'Natural':'unisex-classic-tee-natural-front-and-back-6b232269d0e5d.jpg',
+  'Navy':'unisex-classic-tee-navy-front-and-back-6b231c0561287.jpg',
+  'Purple':'unisex-classic-tee-purple-front-and-back-6b231c05612c5.jpg',
+  'Red':'unisex-classic-tee-red-front-and-back-6b231c0561304.jpg',
+  'Royal':'unisex-classic-tee-royal-front-and-back-6b231c0561342.jpg',
+  'Sky':'unisex-classic-tee-sky-front-and-back-6b232269d0e99.jpg',
+  'White':'unisex-classic-tee-white-front-and-back-6b232269d0ed4.jpg',
+  'Yellow Haze':'unisex-classic-tee-yellow-haze-front-and-back-6b232269d0f0e.jpg'
+};
+
+function updateColourView(){
+  const colour=$('colour').value;
+  const file=mockupFiles[colour];
+
+  $('product-image').src=file
+    ? '/images/mockups-full/'+file
+    : product.thumbnail_url;
+  $('product-image').alt=product.name+' - '+colour;
+
+  document.querySelectorAll('#colour-gallery button').forEach(button=>{
+    const selected=button.dataset.colour===colour;
+    button.classList.toggle('selected',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  });
+
+  renderSizes();
+}
+
+function renderColourGallery(colours){
+  const gallery=$('colour-gallery');
+  gallery.replaceChildren();
+
+  colours.forEach(colour=>{
+    const file=mockupFiles[colour];
+    if(!file)return;
+
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.colour=colour;
+    button.setAttribute('aria-label','Choose '+colour);
+    button.innerHTML='<img src="/images/mockups/'+file+'" alt=""><span></span>';
+    button.querySelector('span').textContent=colour;
+
+    button.addEventListener('click',()=>{
+      $('colour').value=colour;
+      updateColourView();
+    });
+
+    gallery.appendChild(button);
+  });
+}
+
+function variantParts(variant){
+  return variant.name.split('/').map(part=>part.trim());
+}
+
+function renderSizes(){
+  const colour=$('colour').value;
+  const size=$('size');
+  size.replaceChildren();
+
+  const sizes=product.variants
+    .filter(v=>v.availability_status==='active' && variantParts(v)[1]===colour)
+    .map(v=>variantParts(v)[2]);
+
+  [...new Set(sizes)].forEach(value=>{
+    const option=document.createElement('option');
+    option.value=value;
+    option.textContent=value;
+    size.appendChild(option);
+  });
+
+  size.disabled=size.options.length===0;
+  $('add').disabled=size.disabled;
+  $('status').textContent=size.options.length
+    ? ''
+    : 'This colour is currently unavailable.';
+}
+
+function renderProduct(){
+  product=products.find(p=>String(p.id)==='mayocoin-tee')||products[0];
+  if(!product)return;
+
+  $('product-name').textContent=product.name;
+
+  const colour=$('colour');
+  colour.replaceChildren();
+
+  const colours=[...new Set(product.variants
+    .filter(v=>v.availability_status==='active')
+    .map(v=>variantParts(v)[1]))];
+
+  colours.forEach(value=>{
+    const option=document.createElement('option');
+    option.value=value;
+    option.textContent=value;
+    colour.appendChild(option);
+  });
+
+  colour.disabled=colours.length===0;
+  renderColourGallery(colours);
+  updateColourView();
+}
+
+async function loadProduct(){
+  try{
+    const response=await fetch('/api/products');
+    if(!response.ok)throw new Error('Catalogue unavailable');
+
+    const catalogue=await response.json();
+
+    const teeIds=['509630475','509629902'];
+    const teeProducts=catalogue.filter(p=>teeIds.includes(String(p.id)));
+    const otherProducts=catalogue.filter(p=>!teeIds.includes(String(p.id)));
+
+    products=teeProducts.length ? [{
+      ...teeProducts[0],
+      id:'mayocoin-tee',
+      name:'MayoCoin T-shirt',
+      variants:teeProducts.flatMap(p=>p.variants||[])
+    },...otherProducts] : catalogue;
+    if(!Array.isArray(products)||!products.length)throw new Error('No products');
+
+    $('colour').addEventListener('change',updateColourView);
+
+    renderProduct();
+  }catch(error){
+    console.error('Product catalogue failed:',error);
+    $('status').textContent='Sorry, the product catalogue is temporarily unavailable.';
+  }
+}
+
+const printfulCountryMap = new Map();
+
+const EURO_COUNTRIES = new Set([
+  'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE',
+  'GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT',
+  'RO','SK','SI','ES','SE'
+]);
+
+function checkoutCurrency(country){
+  if(country==='GB')return 'GBP';
+  if(country==='US')return 'USD';
+  if(country==='CA')return 'CAD';
+  if(country==='AU')return 'AUD';
+  if(EURO_COUNTRIES.has(country))return 'EUR';
+  return 'USD';
+}
+
+function selectedCountry(){
+  return $('country').value;
+}
+
+function clearEstimate(){
+  estimateNumber++;
+  estimateSnapshot=null;
+  $('costs').hidden=true;
+  $('payment-options').hidden=true;
+  $('continue-payment').hidden=true;
+  document.querySelectorAll('input[name="payment-method"]').forEach(input=>input.checked=false);
+  $('estimate-status').textContent='';
+}
+
+$('payment-options').after($('continue-payment'));
+
+$('continue-payment').addEventListener('click',async()=>{
+  if(!estimateSnapshot)return;
+  const button=$('continue-payment');
+  const status=$('estimate-status');
+  button.disabled=true;
+  status.textContent='Creating your order…';
+  try{
+    const response=await fetch('/api/orders/draft',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(estimateSnapshot)
+    });
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||'Unable to create order');
+    window.location.href='/payment.html?ref='+encodeURIComponent(result.order_ref);
+  }catch(error){
+    status.textContent='Could not continue: '+error.message;
+    button.disabled=false;
+  }
+});
+
+window.addEventListener('pageshow',()=>{
+  $('continue-payment').disabled=false;
+});
+
+function renderBasket(){
+  const container=$('basket-items');
+  container.replaceChildren();
+
+  if(!basket.length){
+    container.textContent='Your basket is empty.';
+    $('estimate').disabled=true;
+    $('basket-total').textContent='';
+    clearEstimate();
+    return;
+  }
+
+  basket.forEach((item,index)=>{
+    const row=document.createElement('p');
+    row.textContent=item.name+' × '+item.quantity+' ';
+    const remove=document.createElement('button');
+    remove.textContent='Remove';
+    remove.onclick=()=>{
+      basket.splice(index,1);
+      renderBasket();
+    };
+    row.appendChild(remove);
+    container.appendChild(row);
+  });
+
+  $('estimate').disabled=false;
+  $('basket-total').textContent='';
+  clearEstimate();
+}
+
+function updateCountryFields(){
+  const country=$('country').value;
+  const data=printfulCountryMap.get(country);
+  const region=$('region');
+  const states=data?.states||[];
+
+  region.replaceChildren(new Option('Select your state, province or region',''));
+
+  states.forEach(state=>{
+    region.add(new Option(state.name+' ('+state.code+')',state.code));
+  });
+
+  $('region-wrap').hidden=states.length===0;
+
+  const required=['US','CA','AU'].includes(country);
+  $('region-note').textContent=required
+    ? 'Select the required state or province using the Printful code.'
+    : 'Select your region using the code accepted by Printful.';
+
+  clearEstimate();
+}
+
+let countryManuallyChanged=false;
+
+$('country').addEventListener('change',()=>{
+  countryManuallyChanged=true;
+  updateCountryFields();
+});
+
+(async()=>{
+  try{
+    const response=await fetch('/api/countries');
+    if(!response.ok)throw new Error('Country API returned '+response.status);
+
+    const countries=await response.json();
+    if(!Array.isArray(countries)||!countries.length){
+      throw new Error('No countries returned');
+    }
+
+    const select=$('country');
+    const previous=select.value;
+    select.replaceChildren();
+
+    const priorityCountries=['AU','CA','FR','DE','GB','US'];
+    const priority=countries
+      .filter(country=>priorityCountries.includes(country.code))
+      .sort((a,b)=>priorityCountries.indexOf(a.code)-priorityCountries.indexOf(b.code));
+    const remaining=countries
+      .filter(country=>!priorityCountries.includes(country.code))
+      .sort((a,b)=>a.name.localeCompare(b.name));
+
+    [...priority,...remaining].forEach((country,index)=>{
+      if(index===priority.length){
+        const separator=new Option('──────────','');
+        separator.disabled=true;
+        select.add(separator);
+      }
+
+      printfulCountryMap.set(country.code,country);
+      select.add(new Option(
+        country.name+' – '+checkoutCurrency(country.code),
+        country.code
+      ));
+    });
+
+    if(printfulCountryMap.has(previous)){
+      select.value=previous;
+    }
+
+    updateCountryFields();
+  }catch(error){
+    console.warn('Printful country list unavailable:',error);
+  }
+
+  try{
+    const response=await fetch('https://ipapi.co/json/');
+    if(!response.ok)return;
+    const data=await response.json();
+    const code=String(data.country_code||'').toUpperCase();
+
+    if(!countryManuallyChanged &&
+       $('country').querySelector('option[value="'+code+'"]')){
+      $('country').value=code;
+      updateCountryFields();
+    }
+  }catch(error){
+    console.warn('Automatic country detection unavailable:',error);
+  }
+})();
+
+['address1','city','postcode'].forEach(id=>{
+  $(id).addEventListener('input',clearEstimate);
+});
+
+$('region').addEventListener('change',clearEstimate);
+
+$('add').addEventListener('click',()=>{
+  if(!product)return;
+  const colour=$('colour').value;
+  const size=$('size').value;
+  const quantity=Number($('quantity').value);
+  if(!Number.isInteger(quantity)||quantity<1||quantity>10)return;
+
+  const variant=product.variants.find(v=>
+    v.availability_status==='active' &&
+    variantParts(v)[1]===colour &&
+    variantParts(v)[2]===size
+  );
+
+  if(!variant)return;
+  basket.push({id:variant.id,name:'T-Shirt / '+variant.name.split(' / ').slice(1).join(' / '),quantity});
+  renderBasket();
+});
+
+$('estimate').addEventListener('click',async()=>{
+  if(!basket.length)return;
+
+  const address1=$('address1').value.trim();
+  const city=$('city').value.trim();
+  const zip=$('postcode').value.trim();
+  const country=selectedCountry();
+  const region=$('region').value.trim();
+  const status=$('estimate-status');
+  const button=$('estimate');
+
+  if(!address1||!city||!zip){
+    status.textContent='Please enter your street address, town or city and postcode.';
+    return;
+  }
+
+  if(!/^[A-Z]{2}$/.test(country)){
+    status.textContent='Please select a country or enter a valid two-letter country code.';
+    return;
+  }
+
+  const countryData=printfulCountryMap.get(country);
+  const validRegions=countryData?.states||[];
+
+  if(['US','CA','AU'].includes(country)&&!region){
+    status.textContent='Please select your state or province.';
+    return;
+  }
+
+  if(region&&!validRegions.some(state=>state.code===region)){
+    status.textContent='Please select a valid region for the delivery country.';
+    return;
+  }
+
+  const requestNumber=++estimateNumber;
+  button.disabled=true;
+  status.textContent='Calculating your order estimate…';
+  $('costs').hidden=true;
+
+  try{
+    const recipient={
+      address1,
+      city,
+      country_code:country,
+      zip
+    };
+    if(region)recipient.state_code=region;
+
+    const response=await fetch('/api/estimate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        items:basket.map(item=>({
+          variant_id:item.id,
+          quantity:item.quantity
+        })),
+        recipient
+      })
+    });
+
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||'Estimate unavailable');
+    if(requestNumber!==estimateNumber)return;
+
+    const fulfilment=result.fulfilment;
+    const money=(value,currency)=>new Intl.NumberFormat(undefined,{
+      style:'currency',
+      currency
+    }).format(Number(value||0));
+
+    const sourceCurrency=fulfilment.currency;
+    const customerCurrency=result.customer_currency;
+    const converted=value=>money(
+      Number(value||0)*Number(result.exchange_rate),
+      customerCurrency
+    );
+    $('cost-subtotal').textContent=converted(fulfilment.subtotal);
+    $('cost-shipping').textContent=converted(fulfilment.shipping);
+    $('cost-vat').textContent=converted(fulfilment.vat);
+    $('cost-tax').textContent=converted(fulfilment.tax);
+    $('cost-fees').textContent=converted(
+      Number(fulfilment.additional_fee||0)+Number(fulfilment.fulfillment_fee||0)
+    );
+    $('cost-total').textContent=money(result.customer_total,customerCurrency);
+
+    $('quote-usdc').textContent=Number(result.crypto_settlement.amount).toFixed(2)+' USDC';
+    $('quote-fiat').textContent=money(result.customer_total,result.customer_currency);
+    $('quote-mayocoin').textContent='Looking up…';
+    $('quote-xlm').textContent='Looking up…';
+    $('payment-note').textContent='Crypto amounts are indicative. Stellar path quotes for the equivalent USDC amount. No payment has been taken and no order has been placed.';
+
+    try{
+      const quoteResponse=await fetch(
+        '/api/crypto-quote?usdc='+encodeURIComponent(result.crypto_settlement.amount)
+      );
+      const quote=await quoteResponse.json();
+      if(!quoteResponse.ok)throw new Error(quote.error||'Crypto quotes unavailable');
+      if(requestNumber!==estimateNumber)return;
+
+      const mayoNumber=value=>Number(value).toLocaleString(undefined,{
+        maximumFractionDigits:0
+      });
+      const xlmNumber=value=>Number(value).toLocaleString(undefined,{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+      });
+      $('quote-mayocoin').textContent=quote.best?.MayoCoin
+        ? mayoNumber(quote.best.MayoCoin.source_amount)+' MayoCoin'
+        : 'Unavailable';
+      $('quote-xlm').textContent=quote.best?.XLM
+        ? xlmNumber(quote.best.XLM.source_amount)+' XLM'
+        : 'Unavailable';
+    }catch(error){
+      if(requestNumber!==estimateNumber)return;
+      $('quote-mayocoin').textContent='Unavailable';
+      $('quote-xlm').textContent='Unavailable';
+      $('payment-note').textContent='Stellar path quotes could not be retrieved. USDC and fiat amounts remain available. No payment has been taken and no order has been placed.';
+    }
+
+    estimateSnapshot={
+      items:basket.map(item=>({variant_id:item.id,quantity:item.quantity})),
+      recipient
+    };
+    $('payment-options').hidden=false;
+    $('continue-payment').hidden=false;
+    $('costs').hidden=false;
+    status.textContent='Estimate received. No order has been placed.';
+  }catch(error){
+    if(requestNumber===estimateNumber){
+      status.textContent='Could not calculate estimate: '+error.message;
+    }
+  }finally{
+    if(requestNumber===estimateNumber)button.disabled=false;
+  }
+});
+
+
+const sizeModal=$('size-modal');
+const sizeGuideOpen=$('size-guide-open');
+const sizeGuideClose=$('size-modal-close');
+
+function openSizeGuide(){
+  sizeModal.hidden=false;
+  document.body.classList.add('modal-open');
+  sizeGuideClose.focus();
+}
+function closeSizeGuide(){
+  sizeModal.hidden=true;
+  document.body.classList.remove('modal-open');
+  sizeGuideOpen.focus();
+}
+sizeGuideOpen.addEventListener('click',openSizeGuide);
+sizeGuideClose.addEventListener('click',closeSizeGuide);
+sizeModal.addEventListener('click',event=>{
+  if(event.target===sizeModal)closeSizeGuide();
+});
+document.addEventListener('keydown',event=>{
+  if(sizeModal.hidden)return;
+  if(event.key==='Escape'){
+    event.preventDefault();
+    closeSizeGuide();
+    return;
+  }
+  if(event.key==='Tab'){
+    const focusable=[...sizeModal.querySelectorAll(
+      'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+    )].filter(el=>el.getClientRects().length);
+    if(!focusable.length){
+      event.preventDefault();
+      sizeGuideClose.focus();
+      return;
+    }
+    const first=focusable[0];
+    const last=focusable[focusable.length-1];
+    if(event.shiftKey&&document.activeElement===first){
+      event.preventDefault();
+      last.focus();
+    }else if(!event.shiftKey&&document.activeElement===last){
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+
+function setSizeGuideUnit(unit){
+  document.querySelectorAll('.size-unit').forEach(button=>{
+    const active=button.dataset.unit===unit;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+
+  document.querySelectorAll('.size-table td[data-cm][data-in]').forEach(cell=>{
+    cell.textContent=cell.dataset[unit];
+  });
+
+  const headers=[
+    ['Length','Width','Sleeve'],
+    ['Body chest circumference']
+  ];
+
+  document.querySelectorAll('.size-table').forEach((table,index)=>{
+    const labels=headers[index]||[];
+    table.querySelectorAll('thead th').forEach((cell,i)=>{
+      if(i===0)return;
+      const label=labels[i-1];
+      if(label)cell.textContent=label+' ('+unit+')';
+    });
+  });
+}
+
+document.querySelectorAll('.size-unit').forEach(button=>{
+  button.addEventListener('click',()=>{
+    setSizeGuideUnit(button.dataset.unit);
+  });
+});
+
+setSizeGuideUnit('cm');
+
+loadProduct();
+</script>
+</body>
+</html>
